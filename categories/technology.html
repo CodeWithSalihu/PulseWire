@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Latest Technology News from Nigeria & Africa - PulseWire"/>
+  <title>Technology - PulseWire | Latest Tech, AI, Telecom & Digital Updates</title>
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind config (same as homepage) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+            },
+            accent: '#f59e0b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/images/logo.png" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans antialiased">
+
+  <!-- TOP HEADER -->
+  <header class="bg-gray-900 text-gray-300 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-10">
+        <div class="flex items-center gap-6">
+          <span id="current-date" class="hidden sm:inline"></span>
+          <span class="hidden sm:inline">Calabar • 28°C • Sunny</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-white transition-colors">Twitter</a>
+            <a href="#" class="hover:text-white transition-colors">Facebook</a>
+            <a href="#" class="hover:text-white transition-colors">Instagram</a>
+            <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+          </div>
+          <button id="dark-mode-toggle" class="text-lg focus:outline-none" aria-label="Toggle dark mode">
+            🌙
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION (Technology highlighted) -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="../index.html" class="flex items-center gap-3">
+          <img src="../assets/images/logo.jpg" alt="PulseWire Logo" class="h-10 w-auto" />
+          <span class="text-2xl font-bold tracking-tight text-primary-700 dark:text-primary-500">PulseWire</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="politics.html" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Politics</a>
+          <a href="business.html" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Business</a>
+          <a href="technology.html" class="font-medium text-primary-600 dark:text-primary-400">Technology</a>
+          <a href="entertainment.html" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Entertainment</a>
+          <a href="sports.html" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Sports</a>
+          <a href="lifestyle.html" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Lifestyle</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+    <div class="px-4 py-6 space-y-4">
+      <a href="politics.html" class="block py-2 text-lg font-medium hover:text-primary-600">Politics</a>
+      <a href="business.html" class="block py-2 text-lg font-medium text-primary-600">Business</a>
+      <a href="technology.html" class="block py-2 text-lg font-medium hover:text-primary-600">Technology</a>
+      <a href="entertainment.html" class="block py-2 text-lg font-medium hover:text-primary-600">Entertainment</a>
+      <a href="sports.html" class="block py-2 text-lg font-medium hover:text-primary-600">Sports</a>
+      <a href="lifestyle.html" class="block py-2 text-lg font-medium hover:text-primary-600">Lifestyle</a>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+
+    <!-- TECHNOLOGY HERO SECTION -->
+    <div class="mb-12">
+      <div class="relative rounded-2xl overflow-hidden shadow-2xl group">
+        <img 
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=90" 
+          alt="AI Data Center Future" 
+          class="w-full h-96 md:h-[520px] lg:h-[580px] object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 md:p-10">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="bg-primary-600 text-white text-sm md:text-base font-semibold px-4 py-1.5 rounded">TECHNOLOGY</span>
+              <span class="text-gray-300 text-sm md:text-base">January 9, 2026</span>
+            </div>
+            <h1 class="text-1xl md:text-5xl font-bold text-white leading-tight mb-4">
+              Nigeria Edges Closer to First AI-Ready Hyperscale Data Centre in 2026
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl max-w-3xl">
+              Kasi Cloud's LOS1 facility in Lekki nears completion, while Equinix, MTN, and Airtel Nxtra projects signal massive AI infrastructure boom.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT: Grid with Articles + Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Left/Main Articles (2/3) -->
+      <div class="lg:col-span-2 space-y-10">
+
+        <!-- Featured Article 1 -->
+        <article class="group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all">
+          <div class="md:flex">
+            <div class="md:w-1/3">
+              <img 
+                src="../assets/images/b2.png" 
+                alt="Data Center Servers" 
+                class="w-full h-64 md:h-full object-cover"
+              />
+            </div>
+            <div class="p-6 md:p-8 flex-1">
+              <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-3">
+                <span class="font-medium text-primary-600 dark:text-primary-400">AI Infrastructure</span>
+                <span>•</span>
+                <time>January 8, 2026</time>
+              </div>
+              <h3 class="text-2xl font-bold mb-4 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                Is Nigeria Ready for Its First True AI Data Centre? Kasi Cloud LOS1 Nears Launch
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                With Equinix LG3 and Airtel Nxtra also set for Q1 2026, Nigeria positions itself as Africa's fastest-growing data centre market amid surging AI demand.
+              </p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium">PulseWire Desk</span>
+                <span class="text-gray-500 dark:text-gray-400">5 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all">
+          <div class="md:flex">
+            <div class="md:w-1/3">
+              <img 
+                src="../assets/images/11.jpg" 
+                alt="Satellite Internet" 
+                class="w-full h-64 md:h-full object-cover"
+              />
+            </div>
+            <div class="p-6 md:p-8 flex-1">
+              <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-3">
+                <span class="font-medium text-primary-600 dark:text-primary-400">Telecom</span>
+                <span>•</span>
+                <time>January 7, 2026</time>
+              </div>
+              <h3 class="text-2xl font-bold mb-4 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                Starlink Direct-to-Cell Service to Launch in Nigeria in 2026 via Airtel Partnership
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                Airtel Africa teams up with SpaceX to bring satellite-to-phone connectivity, starting with messaging and data in remote areas across 14 African countries.
+              </p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium">PulseWire Desk</span>
+                <span class="text-gray-500 dark:text-gray-400">4 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all">
+          <div class="md:flex">
+            <div class="md:w-1/3">
+              <img 
+                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                alt="Tech Skills Future" 
+                class="w-full h-64 md:h-full object-cover"
+              />
+            </div>
+            <div class="p-6 md:p-8 flex-1">
+              <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-3">
+                <span class="font-medium text-primary-600 dark:text-primary-400">Tech Careers</span>
+                <span>•</span>
+                <time>January 8, 2026</time>
+              </div>
+              <h3 class="text-2xl font-bold mb-4 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                High-Paying Tech Skills to Master in 2026: AI, Cybersecurity & Cloud Lead Demand
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">
+                Global skills gap drives competitive salaries — Nigerians can access remote roles in Europe, US, and Asia without relocation.
+              </p>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium">PulseWire Desk</span>
+                <span class="text-gray-500 dark:text-gray-400">3 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Add 1-2 more cards if needed -->
+
+      </div>
+
+      <!-- RIGHT SIDEBAR: Trending in Technology -->
+      <div class="lg:col-span-1">
+        <div class="sticky top-24 space-y-8">
+
+          <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-md">
+            <h3 class="text-xl font-bold mb-6 pb-3 border-b border-gray-200 dark:border-gray-700">Trending in Technology</h3>
+            <div class="space-y-6">
+              <div class="group flex gap-4">
+                <img src="../assets/images/b2.png" alt="Starlink" class="w-28 h-20 object-cover rounded" />
+                <h4 class="font-semibold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition line-clamp-3">
+                  NCC: Starlink Users Must Complete Biometric Registration or Face Disconnection
+                </h4>
+              </div>
+              <div class="group flex gap-4">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="AI" class="w-28 h-20 object-cover rounded" />
+                <h4 class="font-semibold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition line-clamp-3">
+                  AI Moves to Full-Scale Production in Banking, Telecoms & Fintech in 2026
+                </h4>
+              </div>
+              <div class="group flex gap-4">
+                <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Digital Economy" class="w-28 h-20 object-cover rounded" />
+                <h4 class="font-semibold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition line-clamp-3">
+                  Nigeria's Digital Economy to Hit $18.3bn by End of 2026
+                </h4>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-gray-900 text-gray-300 pt-12 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
+
+      <!-- Brand & Description -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl font-bold tracking-tight text-white">PulseWire</span>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Your trusted source for breaking news, politics, business, tech, entertainment, sports and lifestyle from Nigeria and around the world.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.94h3.308l-7.227 8.762L24 21.06h-6.806l-5.328-6.936-6.09 6.936H2.24l7.727-8.762L0 2.94h6.94l4.785 6.396L18.244 2.94z"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.896 16.312c-.145.405-.513.722-.925.835-.412.113-.854.066-1.212-.13l-3.505-2.166a.5.5 0 01-.25-.433V9.582a.5.5 0 01.25-.433l3.505-2.166c.358-.196.8-.243 1.212-.13.412.113.78.43.925.835.145.405.066.854-.13 1.212l-3.255 2.01 3.255 2.01c.196.358.275.807.13 1.212z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-6">Quick Links</h3>
+        <ul class="space-y-3 text-sm">
+          <li><a href="../index.html" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="politics.html" class="hover:text-white transition-colors">Politics</a></li>
+          <li><a href="business.html" class="hover:text-white transition-colors">Business</a></li>
+          <li><a href="technology.html" class="hover:text-white transition-colors">Technology</a></li>
+          <li><a href="entertainment.html" class="hover:text-white transition-colors">Entertainment</a></li>
+          <li><a href="sports.html" class="hover:text-white transition-colors">Sports</a></li>
+          <li><a href="lifestyle.html" class="hover:text-white transition-colors">Lifestyle</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-6">Company</h3>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Advertise With Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-6">Stay Updated</h3>
+        <p class="text-sm text-gray-400 mb-4">Get the latest headlines straight to your inbox.</p>
+        
+        <form class="flex flex-col gap-3">
+          <input 
+            type="email" 
+            placeholder="Your email address" 
+            class="px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-600"
+            required
+          />
+          <button 
+            type="submit"
+            class="bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+      <p>&copy; 2026 PulseWire. All rights reserved. Made with ❤️ in Nigeria 🇳🇬</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+  <!-- Scripts (same as previous pages) -->
+  <script>
+    // Dark mode toggle
+    const toggle = document.getElementById('dark-mode-toggle');
+    toggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    });
+
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    // Live date
+    function updateDate() {
+      const date = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('current-date').textContent = date.toLocaleDateString('en-GB', options);
+    }
+    updateDate();
+    setInterval(updateDate, 60000);
+  </script>
+
+  <!-- Mobile menu toggle -->
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
